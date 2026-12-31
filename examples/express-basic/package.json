@@ -1,0 +1,11 @@
+{
+  "name": "express-basic",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "rendermw": "^0.2.0"
+  }
+}

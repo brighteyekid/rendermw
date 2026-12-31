@@ -1,0 +1,85 @@
+{
+  "name": "rendermw",
+  "version": "0.2.0",
+  "description": "Express middleware that serves complete HTML to search and social bots, and your single-page app to everyone else.",
+  "keywords": [
+    "express",
+    "middleware",
+    "seo",
+    "spa",
+    "dynamic-rendering",
+    "prerender",
+    "bot-detection",
+    "crawler",
+    "open-graph",
+    "json-ld"
+  ],
+  "homepage": "https://rendermw.vercel.app",
+  "bugs": {
+    "url": "https://github.com/brighteyekid/rendermw/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brighteyekid/rendermw.git",
+    "directory": "packages/rendermw"
+  },
+  "license": "MIT",
+  "author": "Chandra Bhayal",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "index.mjs",
+    "index.d.mts",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:package": "node tests/package.mjs && npm run test:types",
+    "test:types": "tsc --noEmit --strict --target es2022 --skipLibCheck --module nodenext tests/types/consumer.mts && tsc --noEmit --strict --target es2022 --skipLibCheck --module esnext --moduleResolution bundler tests/types/consumer.mts",
+    "prepublishOnly": "npm run build && npm test && npm run test:package"
+  },
+  "peerDependencies": {
+    "express": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.0",
+    "@types/jest": "^29.0.0",
+    "@types/supertest": "^2.0.0",
+    "express": "^4.18.0",
+    "express5": "npm:express@^5.0.0",
+    "jest": "^29.0.0",
+    "supertest": "^6.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.9.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.ts"
+    ],
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    }
+  }
+}
