@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - apps/*
+  - examples/*
+  - bench
+
+# Examples depend on a published version range, so they work when copied out of this repo.
+linkWorkspacePackages: true
+
+allowBuilds:
+  sharp: false
