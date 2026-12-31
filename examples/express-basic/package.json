@@ -5,7 +5,7 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "express": "^5.0.0",
+    "express": "^5.3.0",
     "rendermw": "^0.2.0"
   }
 }
