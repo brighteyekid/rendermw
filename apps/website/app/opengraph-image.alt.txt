@@ -1,0 +1,1 @@
+rendermw: complete HTML for bots, your app for everyone else

@@ -1,6 +1,11 @@
 node_modules/
 dist/
-*.log
-.DS_Store
-.env
+.next/
+out/
+next-env.d.ts
 coverage/
+*.log
+*.tgz
+*.tsbuildinfo
+.DS_Store
+.env*
